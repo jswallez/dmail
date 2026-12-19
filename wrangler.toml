@@ -1,0 +1,34 @@
+# Replace example.com with your domain, then `pnpm run deploy` (the D1 database and R2 bucket are created on first deploy).
+name = "dmail"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Optional: serve the API and the MCP server on subdomains of your zone.
+# routes = [
+#   { pattern = "api.example.com", custom_domain = true },
+#   { pattern = "mcp.example.com", custom_domain = true },
+# ]
+
+[vars]
+DOMAIN = "example.com"                # addresses are <name>@example.com
+CODE_FROM = "no-reply@example.com"    # sender of the sign-in codes (must be on a domain with Email Sending)
+QUOTA_BYTES = "1073741824"            # 1 GB per address
+SEND_PER_DAY = "100"                  # outgoing mails per address per day
+MAX_MESSAGE_BYTES = "26214400"        # 25 MB
+MAILER = "cloudflare"                 # "memory" keeps outgoing mail in memory (local dev)
+ALLOWED_EMAILS = ""                   # REQUIRED: your email (comma-separated list), or "*" to let anyone sign up; empty = nobody
+# SITE_URL = "https://api.example.com" # OAuth issuer; defaults to https://DOMAIN
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dmail"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MAIL"
+bucket_name = "dmail-mail"
+
+# Outgoing mail (Cloudflare Email Sending)
+[[send_email]]
+name = "EMAIL"

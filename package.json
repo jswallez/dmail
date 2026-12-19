@@ -1,0 +1,30 @@
+{
+  "name": "dmail",
+  "version": "0.1.0",
+  "description": "Email inboxes for AI agents, on your own Cloudflare: inbound mail, REST API, MCP server, OAuth.",
+  "license": "AGPL-3.0-only",
+  "repository": { "type": "git", "url": "https://github.com/jswallez/dmail" },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "files": ["src", "migrations", "wrangler.toml", "LICENSE", "README.md"],
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply dmail --remote",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply dmail --local"
+  },
+  "dependencies": {
+    "postal-mime": "4.2.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.12.0",
+    "@cloudflare/workers-types": "5.20261216.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.175.0"
+  }
+}

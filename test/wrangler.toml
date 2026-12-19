@@ -1,0 +1,23 @@
+# Test-only config (vitest): local D1 and R2 in Miniflare, nothing remote.
+name = "dmail-test"
+main = "../src/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+DOMAIN = "example.com"
+CODE_FROM = "no-reply@example.com"
+QUOTA_BYTES = "1073741824"
+SEND_PER_DAY = "100"
+MAX_MESSAGE_BYTES = "26214400"
+MAILER = "memory"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dmail"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../migrations"
+
+[[r2_buckets]]
+binding = "MAIL"
+bucket_name = "dmail-mail"
